@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقنية في خدمة الإسلام | معرفة رقمية وقيم إسلامية</title>
+<meta name="description" content="منصة تجمع بين العلم الشرعي والتميز التقني: محتوى ودورات ومبادرات رقمية لخدمة الإسلام والمسلمين.">
+<meta name="theme-color" content="#031334">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { cairo: ['Cairo','sans-serif'] },
+    colors: {
+      navy: { 950:'#010b1f', 900:'#031334', 800:'#06214f', 700:'#0a2f6b' },
+      gold: { 300:'#ecd28a', 400:'#d8b25c', 500:'#c9a24b', 600:'#a98433' },
+      brand:'#2f6bff'
+    }
+  } }
+}
+</script>
+<style>
+  html { scroll-behavior:smooth; scroll-padding-top:80px; }
+  body { font-family:'Cairo',sans-serif; background:#020d26; color:#e6ecf8; }
+  .btn-gold { background:linear-gradient(135deg,#e0bb66,#b98d34); color:#031334; font-weight:800; transition:.25s; }
+  .btn-gold:hover { filter:brightness(1.08); transform:translateY(-2px); box-shadow:0 12px 26px -10px rgba(201,162,75,.8); }
+  .btn-ghost { border:1.5px solid rgba(216,178,92,.55); color:#f3dfaa; font-weight:700; transition:.25s; }
+  .btn-ghost:hover { background:rgba(216,178,92,.12); }
+  .card { background:linear-gradient(180deg,rgba(10,47,107,.35),rgba(3,19,52,.6)); border:1px solid rgba(201,162,75,.22); transition:.3s; }
+  .card:hover { transform:translateY(-6px); border-color:rgba(216,178,92,.6); box-shadow:0 24px 44px -20px rgba(47,107,255,.45); }
+  .ico { width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+         background:rgba(201,162,75,.1); border:1px solid rgba(201,162,75,.4); color:#e0bb66; }
+  .ico svg { width:26px; height:26px; }
+  .pattern { background-image:
+     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M45 5l14 14v20l-14 14-14-14V19zM5 45l14-14h20l14 14-14 14H19zM45 85L31 71V51l14-14 14 14v20z'/%3E%3C/g%3E%3C/svg%3E"); }
+  .glow { background:radial-gradient(circle at 70% 30%, rgba(47,107,255,.35), transparent 55%),
+                    radial-gradient(circle at 20% 80%, rgba(201,162,75,.16), transparent 50%); }
+  .fade { opacity:0; transform:translateY(24px); transition:.7s ease; }
+  .fade.show { opacity:1; transform:none; }
+  .title-line { width:80px; height:4px; border-radius:4px; background:linear-gradient(90deg,#b98d34,#ecd28a,#b98d34); margin:12px auto; }
+  input, select, textarea { background:#041a44; border:1px solid rgba(201,162,75,.3); color:#fff; }
+  input::placeholder, textarea::placeholder { color:#7f8fb3; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:#d8b25c; box-shadow:0 0 0 3px rgba(216,178,92,.2); }
+  select option { background:#041a44; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ============ HEADER ============ -->
+<header id="top" class="fixed top-0 inset-x-0 z-50 bg-navy-900/90 backdrop-blur-md border-b border-gold-500/25">
+  <div class="max-w-7xl mx-auto px-4 h-[70px] flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center shrink-0">
+      <img src="logo.png" alt="التقنية في خدمة الإسلام" class="h-12 w-auto rounded-md">
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-200">
+      <a href="#top" class="hover:text-gold-400 transition">الرئيسية</a>
+      <a href="#about" class="hover:text-gold-400 transition">من نحن</a>
+      <a href="#fields" class="hover:text-gold-400 transition">مجالاتنا</a>
+      <a href="#programs" class="hover:text-gold-400 transition">البرامج</a>
+      <a href="#content" class="hover:text-gold-400 transition">المحتوى</a>
+      <a href="#contact" class="hover:text-gold-400 transition">تواصل معنا</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#join" class="btn-gold rounded-lg px-5 py-2 text-sm">انضم إلينا</a>
+      <button id="menuBtn" class="lg:hidden text-gold-400 p-2" aria-label="القائمة">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileNav" class="hidden lg:hidden bg-navy-900 border-t border-gold-500/20 px-4 py-3 flex-col text-slate-200 font-semibold">
+    <a href="#top" class="block py-2">الرئيسية</a>
+    <a href="#about" class="block py-2">من نحن</a>
+    <a href="#fields" class="block py-2">مجالاتنا</a>
+    <a href="#programs" class="block py-2">البرامج</a>
+    <a href="#content" class="block py-2">المحتوى</a>
+    <a href="#contact" class="block py-2">تواصل معنا</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative pt-[70px] overflow-hidden bg-gradient-to-b from-navy-900 to-navy-950">
+  <div class="absolute inset-0 pattern"></div>
+  <div class="absolute inset-0 glow"></div>
+  <div class="relative max-w-7xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="inline-flex items-center gap-2 text-xs md:text-sm text-gold-300 border border-gold-500/40 bg-navy-800/50 rounded-full px-4 py-1.5 mb-6">☪ معرفة رقمية... وقيم إسلامية</span>
+      <h1 class="text-4xl md:text-6xl font-black leading-[1.3] mb-6 text-white">
+        <span>التقنية</span><br>
+        <span class="text-gold-400">في خدمة الإسلام</span>
+      </h1>
+      <p class="text-slate-300 text-base md:text-xl leading-9 mb-9 max-w-xl">نحو جيل يجمع بين العلم الشرعي والتميز التقني. نقدّم محتوى وبرامج ومبادرات رقمية تنفع الناس وتخدم الدين بأسلوب احترافي معاصر.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#programs" class="btn-gold rounded-xl px-8 py-3.5 flex items-center gap-2 text-lg">
+          استعرض البرامج
+          <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#join" class="btn-ghost rounded-xl px-8 py-3.5 text-lg">انضم إلى المجتمع</a>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="absolute -inset-4 rounded-[2rem] bg-brand/20 blur-3xl"></div>
+      <div class="relative rounded-3xl overflow-hidden border border-gold-500/40 shadow-2xl shadow-black/60">
+        <img src="logo.png" alt="التقنية في خدمة الإسلام" class="w-full h-auto block">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES STRIP ============ -->
+<section class="bg-navy-900 border-y border-gold-500/25">
+  <div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center" id="valuesStrip"></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-20 pattern">
+  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-5 gap-10 items-center">
+    <div class="md:col-span-3 fade">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">من نحن</h2>
+      <div class="title-line !mx-0"></div>
+      <p class="text-slate-300 leading-9 mt-5">«التقنية في خدمة الإسلام» مبادرة تؤمن بأن التقنية وسيلة عظيمة لنشر الخير، وأن العلم الشرعي والمهارة التقنية يكمّل أحدهما الآخر. نعمل على إعداد محتوى موثوق وبرامج تعليمية وأدوات رقمية تساعد المسلم على التعلّم والتطور والابتكار.</p>
+      <p class="text-slate-300 leading-9 mt-4">نلتزم بالأصالة في المحتوى الشرعي، والإتقان في الجانب التقني، وبمراعاة الأمانة والخصوصية في كل ما نقدمه.</p>
+    </div>
+    <div class="md:col-span-2 grid grid-cols-2 gap-4 fade">
+      <div class="card rounded-2xl p-5"><h3 class="text-gold-400 font-extrabold mb-1">رؤيتنا</h3><p class="text-sm text-slate-300 leading-7">جيل واعٍ يوظّف التقنية لخدمة دينه ومجتمعه.</p></div>
+      <div class="card rounded-2xl p-5"><h3 class="text-gold-400 font-extrabold mb-1">رسالتنا</h3><p class="text-sm text-slate-300 leading-7">معرفة رقمية نافعة وقيم إسلامية راسخة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIELDS ============ -->
+<section id="fields" class="py-20 bg-navy-950">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12 fade">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">مجالات عملنا</h2>
+      <div class="title-line"></div>
+      <p class="text-slate-400">ستة محاور تجمع بين الأصالة والتقنية</p>
+    </div>
+    <div id="fieldsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section id="programs" class="py-20 pattern">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12 fade">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">البرامج والدورات</h2>
+      <div class="title-line"></div>
+      <p class="text-slate-400">برامج مصممة بعناية لتجمع بين التأصيل والتطبيق العملي</p>
+    </div>
+    <div id="progGrid" class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto"></div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="relative py-16 bg-gradient-to-l from-navy-900 via-navy-700 to-navy-900 overflow-hidden border-y border-gold-500/25">
+  <div class="absolute inset-0 pattern"></div>
+  <div id="statsRow" class="relative max-w-5xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-10 text-center"></div>
+</section>
+
+<!-- ============ CONTENT ============ -->
+<section id="content" class="py-20 bg-navy-950">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12 fade">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">أحدث المحتوى</h2>
+      <div class="title-line"></div>
+      <p class="text-slate-400">مقالات ومرئيات ومصادر نافعة نضيفها باستمرار</p>
+    </div>
+    <div id="contentGrid" class="grid md:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section class="py-20 pattern">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12 fade">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">منهجنا وقيمنا</h2>
+      <div class="title-line"></div>
+      <p class="text-slate-400">أسس نلتزم بها في كل ما نقدمه</p>
+    </div>
+    <div id="principles" class="grid sm:grid-cols-2 gap-5 max-w-5xl mx-auto"></div>
+  </div>
+</section>
+
+<!-- ============ JOIN FORM ============ -->
+<section id="join" class="py-20 bg-navy-950">
+  <div class="max-w-xl mx-auto px-4">
+    <div class="fade card rounded-3xl p-7 md:p-10 shadow-2xl shadow-black/40">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-white text-center mb-2">انضم إلى مجتمعنا</h2>
+      <p class="text-slate-400 text-center text-sm mb-7">سجّل في برنامج، أو شاركنا اقتراحاً، أو تطوّع معنا، وسنتواصل معك قريباً</p>
+      <form id="joinForm" class="space-y-4" novalidate>
+        <div>
+          <label class="block text-sm font-semibold mb-1" for="name">الاسم الكامل</label>
+          <input id="name" type="text" placeholder="أدخل اسمك الكامل" class="w-full rounded-xl px-4 py-3">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1" for="phone">رقم الواتساب</label>
+          <input id="phone" type="tel" dir="ltr" placeholder="+249 000 000 000" class="w-full rounded-xl px-4 py-3 text-right">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1" for="interest">أرغب في</label>
+          <select id="interest" class="w-full rounded-xl px-4 py-3"></select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1" for="msg">رسالتك <span class="text-slate-500 font-normal">(اختياري)</span></label>
+          <textarea id="msg" rows="3" placeholder="اكتب ما تود إخبارنا به" class="w-full rounded-xl px-4 py-3"></textarea>
+        </div>
+        <p id="formErr" class="hidden text-red-400 text-sm text-center"></p>
+        <button type="submit" class="btn-gold w-full rounded-xl py-3.5 text-lg flex items-center justify-center gap-2">
+          إرسال عبر واتساب
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>
+        </button>
+        <p class="text-xs text-slate-500 text-center">🔒 بياناتك محفوظة ولا نشاركها مع أي جهة</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact" class="bg-navy-950 border-t border-gold-500/25 pt-14 pb-6">
+  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-10">
+    <div>
+      <img src="logo.png" alt="التقنية في خدمة الإسلام" class="h-20 w-auto rounded-md mb-4">
+      <p class="text-sm leading-7 text-slate-400">معرفة رقمية وقيم إسلامية. نحو جيل يجمع بين العلم الشرعي والتميز التقني.</p>
+      <div id="socials" class="flex gap-3 mt-5"></div>
+    </div>
+    <div>
+      <h4 class="text-gold-400 font-bold mb-4">روابط سريعة</h4>
+      <ul class="space-y-2 text-sm text-slate-300">
+        <li><a href="#top" class="hover:text-gold-400">الرئيسية</a></li>
+        <li><a href="#about" class="hover:text-gold-400">من نحن</a></li>
+        <li><a href="#fields" class="hover:text-gold-400">مجالاتنا</a></li>
+        <li><a href="#programs" class="hover:text-gold-400">البرامج</a></li>
+        <li><a href="#content" class="hover:text-gold-400">المحتوى</a></li>
+        <li><a href="#join" class="hover:text-gold-400">انضم إلينا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-gold-400 font-bold mb-4">تواصل معنا</h4>
+      <ul class="space-y-3 text-sm text-slate-300">
+        <li>💬 <a id="footWa" href="#" target="_blank" rel="noopener" class="hover:text-gold-400" dir="ltr"></a></li>
+        <li>✉️ <a href="mailto:abshr1273@gmail.com" class="hover:text-gold-400">abshr1273@gmail.com</a></li>
+        <li>📍 مدينة الخرطوم</li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 mt-10 pt-5 border-t border-white/10 text-center text-xs text-slate-500">
+    © 2026 التقنية في خدمة الإسلام. جميع الحقوق محفوظة.
+  </div>
+</footer>
+
+<a id="floatWa" href="#" target="_blank" rel="noopener" aria-label="واتساب" class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl hover:scale-110 transition">
+  <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>
+</a>
+
+<script>
+/* =====================================================================
+   إعدادات المحتوى — عدّل النصوص والروابط من هنا فقط
+   ===================================================================== */
+const CONFIG = {
+  whatsapp: "249961106115",
+  whatsappDisplay: "+249 961 106 115",
+  // ضع روابط حساباتك الحقيقية (اتركها "" لإخفاء الأيقونة)
+  social: { facebook:"https://www.facebook.com/share/1EFASawZzm/", telegram:"", youtube:"", whatsapp:true }
+};
+
+// مسارات الأيقونات (stroke)
+const I = {
+  book:"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z",
+  code:"M16 18l6-6-6-6M8 6l-6 6 6 6",
+  shield:"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4",
+  spark:"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z",
+  phone:"M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01",
+  mega:"M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13",
+  users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+  bulb:"M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z",
+  grow:"M23 6l-9.5 9.5-5-5L1 18M17 6h6v6",
+  gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  play:"M5 3l14 9-14 9z",
+  doc:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8",
+  mic:"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v4"
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${I[k]}"/></svg>`;
+
+// الشريط الأعلى (مأخوذ من البانر)
+const VALUES = [
+  { i:"book",  t:"تعلّم" },
+  { i:"grow",  t:"تطوّر" },
+  { i:"bulb",  t:"ابتكر" },
+  { i:"users", t:"انفع الناس" }
+];
+
+// مجالات العمل
+const FIELDS = [
+  { i:"book",   t:"علوم شرعية مبسطة",       d:"محتوى شرعي موثّق من مصادره، يُقدَّم بلغة واضحة وأسلوب عصري يناسب الجميع." },
+  { i:"code",   t:"البرمجة وتطوير الويب",    d:"تعلّم البرمجة وبناء المواقع والتطبيقات لتوظيف مهاراتك في خدمة الدين والمجتمع." },
+  { i:"shield", t:"الأمن الرقمي والخصوصية", d:"توعية بحماية البيانات والحسابات والأسرة في العالم الرقمي بما يوافق القيم." },
+  { i:"spark",  t:"الذكاء الاصطناعي وضوابطه", d:"فهم أدوات الذكاء الاصطناعي واستخدامها النافع مع مراعاة الأمانة والضوابط الأخلاقية." },
+  { i:"phone",  t:"تطبيقات وأدوات إسلامية", d:"أفكار ومشاريع لتطبيقات وأدوات تيسّر العبادة والتعلّم والدعوة." },
+  { i:"mega",   t:"الإعلام الرقمي والدعوة",   d:"صناعة محتوى مرئي ومكتوب مؤثر، وإدارة المنصات بأسلوب احترافي." }
+];
+
+// البرامج (عدّل الأسماء والمدد كما تشاء)
+const PROGRAMS = [
+  { id:"web",   i:"code",   t:"مدخل إلى البرمجة وبناء المواقع", lvl:"مبتدئ",  dur:"8 أسابيع",  fmt:"عن بُعد",   d:"أساسيات HTML وCSS وJavaScript مع مشاريع تطبيقية نافعة." },
+  { id:"sec",   i:"shield", t:"الأمن الرقمي للأسرة المسلمة",   lvl:"للجميع", dur:"4 أسابيع",  fmt:"عن بُعد",   d:"حماية الحسابات والخصوصية وتربية رقمية آمنة للأبناء." },
+  { id:"ai",    i:"spark",  t:"الذكاء الاصطناعي للدعاة وطلبة العلم", lvl:"متوسط", dur:"6 أسابيع", fmt:"عن بُعد", d:"توظيف أدوات الذكاء الاصطناعي في البحث والتعليم وصناعة المحتوى." },
+  { id:"media", i:"mega",   t:"صناعة المحتوى الإسلامي الرقمي", lvl:"مبتدئ",  dur:"5 أسابيع",  fmt:"عن بُعد",   d:"التصوير والمونتاج والكتابة وإدارة القنوات بجودة احترافية." }
+];
+
+// أحدث المحتوى (استبدل العناوين والروابط بمحتواك)
+const CONTENT = [
+  { i:"doc", type:"مقال",   t:"كيف نوظّف التقنية في نشر الخير؟",         d:"رؤية عملية لاستثمار الأدوات الرقمية في العمل الدعوي والتعليمي.", link:"#" },
+  { i:"play",type:"فيديو",  t:"أساسيات الأمن الرقمي في خمس دقائق",       d:"خطوات بسيطة تحمي حساباتك وبياناتك اليوم.",                       link:"#" },
+  { i:"mic", type:"بودكاست",t:"الذكاء الاصطناعي بين الفرصة والضوابط",     d:"حوار حول الاستخدام النافع للذكاء الاصطناعي.",                    link:"#" }
+];
+
+// الأرقام (عدّلها بالأرقام الحقيقية)
+const STATS = [
+  { i:"users", n:1000, plus:true, l:"متابع ومستفيد" },
+  { i:"book",  n:20,   plus:true, l:"محتوى ودرس" },
+  { i:"gear",  n:6,    plus:false,l:"مجالات عمل" }
+];
+
+// المبادئ
+const PRINCIPLES = [
+  { i:"book",   t:"الأصالة الشرعية",   d:"نعتمد في المحتوى الشرعي على المصادر الموثوقة وأهل العلم." },
+  { i:"gear",   t:"الإتقان التقني",     d:"جودة عالية في التصميم والتطوير والمحتوى في كل ما نقدمه." },
+  { i:"shield", t:"الأمانة والخصوصية", d:"نحفظ بيانات المتابعين ولا نشاركها مع أي جهة." },
+  { i:"users",  t:"مجتمع نافع",        d:"بيئة تعاونية تشجع على التعلّم والمشاركة وخدمة الناس." }
+];
+
+/* ===================================================================== */
+const waLink = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const $ = id => document.getElementById(id);
+
+$('valuesStrip').innerHTML = VALUES.map(v => `
+  <div class="flex flex-col items-center gap-2">
+    <div class="ico !rounded-full">${icon(v.i)}</div>
+    <span class="text-gold-400 font-bold">${v.t}</span>
+  </div>`).join('');
+
+$('fieldsGrid').innerHTML = FIELDS.map(f => `
+  <div class="fade card rounded-2xl p-6">
+    <div class="ico mb-4">${icon(f.i)}</div>
+    <h3 class="font-extrabold text-lg text-white mb-2">${f.t}</h3>
+    <p class="text-sm text-slate-400 leading-7">${f.d}</p>
+  </div>`).join('');
+
+$('progGrid').innerHTML = PROGRAMS.map(p => `
+  <article class="fade card rounded-2xl p-6 flex flex-col">
+    <div class="flex items-start gap-4 mb-4">
+      <div class="ico shrink-0">${icon(p.i)}</div>
+      <div>
+        <h3 class="font-extrabold text-lg text-white leading-7">${p.t}</h3>
+        <p class="text-sm text-slate-400 leading-7 mt-1">${p.d}</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 text-xs mb-5">
+      <span class="rounded-full border border-gold-500/40 text-gold-300 px-3 py-1">المستوى: ${p.lvl}</span>
+      <span class="rounded-full border border-gold-500/40 text-gold-300 px-3 py-1">⏳ ${p.dur}</span>
+      <span class="rounded-full border border-gold-500/40 text-gold-300 px-3 py-1">${p.fmt}</span>
+    </div>
+    <button data-join="${p.id}" class="btn-gold rounded-lg px-6 py-2.5 text-sm mt-auto self-start">سجّل الآن</button>
+  </article>`).join('');
+
+$('statsRow').innerHTML = STATS.map(s => `
+  <div class="fade">
+    <div class="ico mx-auto mb-3 !w-14 !h-14 !rounded-full">${icon(s.i)}</div>
+    <div class="text-5xl font-black text-gold-400">${s.plus?'+':''}<span class="counter" data-to="${s.n}">0</span></div>
+    <p class="text-slate-300 mt-2">${s.l}</p>
+  </div>`).join('');
+
+$('contentGrid').innerHTML = CONTENT.map(c => `
+  <a href="${c.link}" class="fade card rounded-2xl p-6 block">
+    <div class="flex items-center justify-between mb-4">
+      <div class="ico">${icon(c.i)}</div>
+      <span class="text-xs rounded-full bg-brand/20 text-blue-200 border border-brand/40 px-3 py-1">${c.type}</span>
+    </div>
+    <h3 class="font-extrabold text-white leading-8 mb-2">${c.t}</h3>
+    <p class="text-sm text-slate-400 leading-7 mb-4">${c.d}</p>
+    <span class="text-gold-400 text-sm font-bold">اقرأ المزيد ←</span>
+  </a>`).join('');
+
+$('principles').innerHTML = PRINCIPLES.map(p => `
+  <div class="fade card flex items-start gap-4 rounded-2xl p-6">
+    <div class="ico shrink-0">${icon(p.i)}</div>
+    <div><h3 class="font-extrabold text-white mb-1">${p.t}</h3><p class="text-sm text-slate-400 leading-7">${p.d}</p></div>
+  </div>`).join('');
+
+// قائمة الاهتمامات في النموذج
+$('interest').innerHTML = '<option value="">اختر</option>' +
+  PROGRAMS.map(p => `<option value="${p.id}">التسجيل في: ${p.t}</option>`).join('') +
+  '<option value="suggest">اقتراح محتوى أو فكرة</option>' +
+  '<option value="volunteer">التطوع والمشاركة في الفريق</option>' +
+  '<option value="ask">استفسار عام</option>';
+
+// "سجّل الآن" -> النموذج مع اختيار البرنامج
+$('progGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-join]'); if (!b) return;
+  $('interest').value = b.dataset.join;
+  $('join').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => $('name').focus({preventScroll:true}), 700);
+});
+
+// إرسال النموذج إلى واتساب
+$('joinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('name').value.trim(), phone = $('phone').value.trim(), v = $('interest').value, msg = $('msg').value.trim();
+  const err = $('formErr');
+  if (!name || !phone || !v) { err.textContent = 'يرجى تعبئة الاسم والواتساب واختيار رغبتك'; err.classList.remove('hidden'); return; }
+  err.classList.add('hidden');
+  const p = PROGRAMS.find(x => x.id === v);
+  const what = p ? `التسجيل في برنامج: ${p.t}` : $('interest').selectedOptions[0].text;
+  const text = `السلام عليكم ورحمة الله وبركاته،\nأرغب في: ${what}\nالاسم: ${name}\nواتساب: ${phone}` + (msg ? `\nالرسالة: ${msg}` : '');
+  window.open(waLink(text), '_blank');
+});
+
+// الواتساب والروابط الاجتماعية
+const hello = waLink('السلام عليكم ورحمة الله، أرغب بالتواصل معكم بخصوص «التقنية في خدمة الإسلام».');
+$('floatWa').href = hello;
+$('footWa').href = hello; $('footWa').textContent = CONFIG.whatsappDisplay;
+const SOC = {
+  facebook:'<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.300c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 2.900h-2.300v7A10 10 0 0 0 22 12z"/>',
+  telegram:'<path d="M21.900 4.400 18.700 19.600c-.2 1.100-.9 1.300-1.800.8l-5-3.700-2.400 2.300c-.3.300-.5.500-1 .5l.4-5.100 9.300-8.400c.4-.4-.1-.6-.6-.2L6.100 13.100l-5-1.600c-1.100-.3-1.100-1.100.2-1.600L20.700 2.500c.9-.3 1.700.2 1.200 1.900z"/>',
+  youtube:'<path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500z"/>',
+  whatsapp:'<path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/>'
+};
+$('socials').innerHTML = Object.keys(SOC).map(k => {
+  const val = CONFIG.social[k]; if (!val) return '';
+  const href = k === 'whatsapp' ? hello : val;
+  return `<a href="${href}" target="_blank" rel="noopener" aria-label="${k}" class="w-10 h-10 rounded-full border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">${SOC[k]}</svg></a>`;
+}).join('');
+
+// القائمة في الجوال
+const mBtn = $('menuBtn'), mNav = $('mobileNav');
+mBtn.addEventListener('click', () => { mNav.classList.toggle('hidden'); mNav.classList.toggle('flex'); });
+mNav.addEventListener('click', e => { if (e.target.tagName === 'A') { mNav.classList.add('hidden'); mNav.classList.remove('flex'); } });
+
+// ظهور تدريجي + عدّاد الأرقام
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add('show');
+  en.target.querySelectorAll('.counter').forEach(c => {
+    const to = +c.dataset.to, t0 = performance.now();
+    const tick = t => { const k = Math.min((t - t0) / 1400, 1); c.textContent = Math.round(to * k).toLocaleString('en'); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  io.unobserve(en.target);
+}), { threshold: .15 });
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
